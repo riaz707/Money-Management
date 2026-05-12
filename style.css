@@ -1,0 +1,755 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f0f2f5;
+    padding: 15px;
+}
+
+.box {
+    max-width: 1100px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1a202c;
+}
+
+.section {
+    margin-top: 25px;
+    border: 1px solid #edf2f7;
+    border-radius: 15px;
+    padding: 15px;
+    overflow-x: auto;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e0;
+    margin-top: 10px;
+    outline: none;
+}
+
+.button-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.right {
+    justify-content: flex-end;
+}
+
+button {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.add-btn {
+    background: #2f855a;
+    flex: 1;
+}
+
+.admin-btn {
+    background: #2d3748;
+}
+
+.delete-btn {
+    background: #e53e3e;
+}
+
+
+/* মডাল বক্সের ভেতর বাটনগুলোর লেআউট ঠিক করা */
+#loginModal .button-row {
+    display: flex;
+    gap: 65px;
+    /* বাটন দুটির মাঝখানের দূরত্ব */
+    margin-top: 6px;
+    justify-content: center;
+}
+
+/* বাটন দুটির সাইজ সমান করা */
+#loginBtn,
+#closeModal {
+    flex: 1;
+    /* এটি বাটন দুটিকে সমান চওড়া করবে */
+    padding: 12px;
+    /* ওপর-নিচে সমান উচ্চতা */
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    color: white;
+}
+
+/* আলাদা কালার সেট করা */
+#loginBtn {
+    background: #2f855a;
+}
+
+#closeModal {
+    background: #e53e3e;
+}
+
+/* টাচ করলে হালকা ছোট হবে */
+#loginBtn:active,
+#closeModal:active {
+    transform: scale(0.95);
+}
+
+
+
+
+.edit-btn {
+    background: #dd6b20;
+    font-size: 13px;
+    margin-right: 5px;
+}
+
+.del-btn {
+    background: #e53e3e;
+    font-size: 13px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    min-width: 500px;
+}
+
+th {
+    background: #2d3748;
+    color: white;
+    padding: 12px;
+    text-align: center;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #edf2f7;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Zebra Stripe */
+tbody tr:nth-child(odd) {
+    background: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+    background: #f7fafc;
+}
+
+/* অ্যাকশন কলাম ডিফল্টভাবে লুকানো থাকবে */
+.admin-col {
+    display: none;
+}
+
+.total {
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #2d3748;
+}
+
+.balance {
+    background: #ebf8ff;
+    border: 1px solid #bee3f8;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 15px;
+}
+
+/* Footer & Toast */
+.footer {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.phone-card {
+    display: inline-flex;
+    align-items: center;
+    border: 2px solid #3182ce;
+    padding: 8px 15px;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.phone-card .num {
+    font-size: 20px;
+    font-weight: bold;
+    color: #2b6cb0;
+    margin-right: 10px;
+}
+
+.social-links {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.s-btn {
+    text-decoration: none;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.wa {
+    background: #25D366;
+}
+
+.call {
+    background: #397bb9;
+}
+
+.msg {
+    background: #0084FF;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 350px;
+    text-align: center;
+}
+
+.toast {
+    position: fixed;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    transition: 0.4s;
+    opacity: 0;
+    z-index: 2000;
+}
+
+.toast.show {
+    bottom: 50px;
+    opacity: 1;
+}
+
+
+
+
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .box {
+        padding: 12px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .section {
+        padding: 12px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    input,
+    select,
+    button {
+        font-size: 15px;
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
+
+    .total {
+        font-size: 18px;
+    }
+
+    .footer {
+        font-size: 14px;
+    }
+
+    .footer div {
+        line-height: 28px;
+    }
+}
+
+/* MOBILE TABLE FIX */
+
+@media (max-width: 768px) {
+
+    table {
+        min-width: unset;
+    }
+
+    th,
+    td {
+        font-size: 13px;
+        padding: 6px;
+        white-space: nowrap;
+    }
+
+    td:first-child,
+    th:first-child {
+        width: 1%;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        padding: 5px 8px;
+        font-size: 12px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* bkash nagad roket icon */
+.payment-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.payment-icons img {
+    width: 45px;
+    /* আইকনের সাইজ */
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    background: white;
+    padding: 2px;
+}
+
+/* মোবাইল ভার্সনে আইকন একটু ছোট দেখাবে */
+@media (max-width: 480px) {
+    .payment-icons img {
+        width: 35px;
+    }
+}
+
+
+
+
+
+
+
+.payment-icons img {
+    width: 45px;
+    height: auto;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    background: white;
+    padding: 2px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* শুধুমাত্র যে আইকনে ক্লিক (active) করা হবে সেটিই ছোট হবে */
+.payment-icons img:active {
+    transform: scale(0.85);
+    /* আইকনটি ছোট হবে */
+    box-shadow: 0 0px 2px rgba(0, 0, 0, 0.2);
+    /* শ্যাডো কমে যাবে */
+}
+
+/* নম্বরটি আলাদাভাবে একটিভ এনিমেশন চাইলে */
+#phoneNumber:active {
+    transform: scale(0.95);
+    transition: 0.1s;
+}
+
+#paymentCopyArea:hover #phoneNumber {
+    color: #1a365d;
+}
+
+
+
+
+/* পুরো এরিয়া থেকে টাচ হাইলাইট রিমুভ করা */
+#paymentCopyArea {
+    -webkit-tap-highlight-color: transparent;
+    /* মোবাইলে টাচ করলে যে নীল শ্যাডো আসে সেটা বন্ধ হবে */
+    outline: none;
+}
+
+/* নম্বর বা অন্য কোনো এলিমেন্ট যেন সিলেক্ট হয়ে নীল না হয়ে যায় */
+#paymentCopyArea * {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    /* নম্বর কপি হবে কিন্তু ক্লিক করার সময় টেক্সট নীল হয়ে সিলেক্ট হবে না */
+}
+
+/* যদি আপনি বক্সে শ্যাডো দিয়ে থাকেন, তবে active অবস্থায় সেটা রিমুভ করতে */
+#paymentCopyArea:active {
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+/* আইকনের এনিমেশন আগের মতোই থাকবে */
+.payment-icons img:active {
+    transform: scale(0.85);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    /* ক্লিক করার সময় হালকা শ্যাডো */
+}
+
+
+
+
+
+
+
+
+
+
+/* অ্যাকশন কলামের বাটনগুলো এক লাইনে রাখার জন্য */
+.admin-col {
+    white-space: nowrap;
+    /* বাটন যেন নিচে না নামে */
+    width: 1%;
+    /* কলাম যেন ছোট থাকে */
+    text-align: center;
+}
+
+/* এডিট এবং ডিলিট বাটন দুটোকেই সমান করা */
+.edit-btn,
+.del-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    /* নির্দিষ্ট উইডথ (সমান হবে) */
+    height: 32px;
+    /* নির্দিষ্ট হাইট */
+    padding: 0 !important;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    color: white;
+}
+
+
+
+#updateBtn,
+#closeEditModal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    /* নির্দিষ্ট উইডথ (সমান হবে) */
+    height: 32px;
+    /* নির্দিষ্ট হাইট */
+    padding: 0 !important;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    color: white;
+}
+
+
+.edit-btn {
+    background: #dd6b20;
+    margin-right: 5px;
+    /* দুই বাটনের মাঝখানে গ্যাপ */
+}
+
+.del-btn {
+    background: #e53e3e;
+}
+
+/* টাচ করলে হালকা ছোট হবে (এনিমেশন) */
+.edit-btn:active,
+.del-btn:active {
+    transform: scale(0.9);
+}
+
+/* মোবাইল ভার্সনে টেবিলের ফন্ট একটু ছোট করা যাতে সব ধরে */
+@media (max-width: 480px) {
+
+    th,
+    td {
+        font-size: 12px;
+        padding: 8px 3px;
+    }
+
+    .edit-btn,
+    .del-btn {
+        width: 40px;
+        /* মোবাইলে সামান্য ছোট */
+        height: 28px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* টেবিলের বর্ডার এবং স্ট্রাকচার */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    /* বর্ডারগুলো জোড়া লাগানোর জন্য collapse ব্যবহার করা হয়েছে */
+    margin-top: 10px;
+    border: 1px solid #cbd5e0;
+    /* টেবিলের চারপাশের মেইন বর্ডার */
+}
+
+/* কলামের হেডার (th) এবং সেলের (td) জন্য বর্ডার */
+th,
+td {
+    padding: 12px 8px;
+    text-align: center;
+    border-bottom: 1px solid #cbd5e0;
+    /* নিচের দাগ */
+    border-right: 1px solid #cbd5e0;
+    /* ডান পাশের লম্বালম্বি দাগ (Vertical Line) */
+    font-size: 14px;
+}
+
+/* শেষ কলামের (অ্যাকশন) ডানের দাগটা রিমুভ করা যাতে দেখতে সুন্দর লাগে */
+th:last-child,
+td:last-child {
+    border-right: none;
+}
+
+/* টেবিল হেডার কালার */
+th {
+    background: #2d3748;
+    color: white;
+    border-right: 1px solid #4a5568;
+    /* হেডারের ভেতরের লম্বালম্বি দাগ */
+}
+
+/* Zebra Stripe (একটির পর একটি কালার পরিবর্তন) */
+tbody tr:nth-child(even) td {
+    background-color: #ebf8fc;
+}
+
+tbody tr:nth-child(odd) td {
+    background-color: #ffffff;
+}
+
+/* হোভার করলে হালকা কালার পরিবর্তন */
+tbody tr:hover td {
+    background-color: #fff3f1 !important;
+}
+
+/* মোবাইলের জন্য সামান্য অ্যাডজাস্টমেন্ট */
+@media (max-width: 480px) {
+
+    th,
+    td {
+        padding: 8px 4px;
+        font-size: 12px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*নাম, টাকা এবং তারিখ কলাম: এই দুইটা শুধু প্রয়োজনীয় জায়গা নিবে */
+.col-name,
+.col-amount,
+.col-date {
+    width: 1%;
+    /* এটি কলামকে একদম ছোট করে ফেলে */
+    white-space: nowrap;
+    /* লেখা যেন এক লাইনে থাকে, ভেঙে নিচে না যায় */
+}
+
+/* অ্যাকশন কলামও ছোট থাকবে */
+.admin-col {
+    width: 1%;
+    white-space: nowrap;
+    display: none;
+    /* লগইন ছাড়া লুকানো থাকবে */
+}
+
+/* শেষ কলামের ডানের বর্ডার বাদ দেওয়া */
+th:last-child,
+td:last-child {
+    border-right: none;
+}
+
+/* মোবাইল ভার্সনের জন্য বিশেষ প্যাডিং */
+@media (max-width: 480px) {
+
+    th,
+    td {
+        padding: 8px 5px;
+        /* মোবাইলে জায়গা বাঁচাতে প্যাডিং কমানো */
+        font-size: 12px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* মেইন কন্টেইনার যেন পুরো জায়গা পায় */
+.button-row.right {
+    display: block;
+    /* ফ্লেক্সের বদলে ব্লক দিয়ে চেষ্টা করো */
+    text-align: right;
+    /* ভেতরের সব এলিমেন্টকে ডানপাশে ঠেলে দিবে */
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* অ্যাডমিন বাটন স্পেসিফিক ডিজাইন */
+#adminBtn {
+    background: #005fd5;
+    color: white;
+    padding: 6px 12px;
+    /* ছোট সাইজ */
+    font-size: 12px;
+    /* ফন্ট ছোট */
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    /* লেখা অনুযায়ী ছোট থাকবে */
+    width: auto;
+    /* পুরো জায়গা নিবে না */
+    font-weight: 600;
+}
+
+/* মোবাইলের জন্য আরও ছোট টাচ-আপ */
+@media (max-width: 480px) {
+    #adminBtn {
+        font-size: 11px;
+        padding: 5px 10px;
+    }
+}
+
+
+
+
+
+/* মডালের ভেতরের বাটন রো ঠিক করার জন্য */
+#loginModal .button-row {
+    display: flex !important;
+    flex-direction: row !important;
+    /* পাশাপাশি রাখার জন্য */
+    gap: 10px !important;
+    /* গ্যাপ কমানোর জন্য */
+    justify-content: center !important;
+    margin-top: 15px !important;
+}
+
+#loginModal .button-row button {
+    flex: 1 !important;
+    /* বাটনগুলো সমান বড় হবে */
+    padding: 10px !important;
+    margin: 0 !important;
+    /* বাড়তি গ্যাপ রিমুভ করবে */
+    min-width: 100px !important;
+    /* খুব বেশি ছোট হবে না */
+}
+
+/* মোবাইল ভার্সন স্পেসিফিক */
+@media (max-width: 480px) {
+    #loginModal .modal-box {
+        width: 90% !important;
+        padding: 20px !important;
+    }
+}
